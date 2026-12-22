@@ -71,6 +71,15 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .btn svg{width:16px;height:16px}
 
 h2.sec{font-size:13px;color:var(--muted);margin:0 0 14px;text-transform:uppercase}
+h2.sec-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dl-total{
+  display:inline-flex;align-items:center;gap:5px;text-transform:none;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.dl-total b{color:var(--ink);font-weight:600}
+.dl-total svg,.dl-count svg{width:14px;height:14px;flex:none;opacity:.8}
+.dl-total[hidden],.dl-count[hidden]{display:none}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .card{
   display:flex;flex-direction:column;gap:12px;background:var(--surface);
@@ -87,9 +96,13 @@ h2.sec{font-size:13px;color:var(--muted);margin:0 0 14px;text-transform:uppercas
 .card ul li{margin:2px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:12px;background:var(--chip);border-radius:6px;padding:2px 8px;color:var(--muted)}
-.card-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto;padding-top:4px;font-size:14px}
+.card-links{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:auto;padding-top:4px;font-size:14px}
 .card-links a{color:var(--accent);text-decoration:none}
 .card-links a:hover{text-decoration:underline}
+.dl-count{
+  margin-left:auto;display:inline-flex;align-items:center;gap:4px;
+  font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+}
 
 .lab{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .splat{
@@ -155,10 +168,16 @@ footer{padding:56px 0 40px;color:var(--muted);font-size:13px;display:flex;justif
   </section>
 
   <main>
-    <h2 class="sec pixel">Projects</h2>
+    <h2 class="sec pixel sec-row">
+      <span>Projects</span>
+      <span class="dl-total" id="dl-total" hidden>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8m0 0L4.8 7.3M8 10.5l3.2-3.2M3 13.5h10"/></svg>
+        <span class="zh">Release 总下载 <b data-dl-total></b></span><span class="en"><b data-dl-total></b> downloads</span>
+      </span>
+    </h2>
     <div class="grid">
 
-      <article class="card wide">
+      <article class="card wide" data-repo="swap-your-icon">
         <div class="card-head">
           <img src="assets/swap-your-icon.png" alt="" width="52" height="52">
           <div>
@@ -181,10 +200,11 @@ footer{padding:56px 0 40px;color:var(--muted);font-size:13px;display:flex;justif
         <div class="card-links">
           <a href="https://github.com/giornomarino/swap-your-icon/releases/latest"><span class="zh">下载</span><span class="en">Download</span> →</a>
           <a href="https://github.com/giornomarino/swap-your-icon"><span class="zh">源代码</span><span class="en">Source</span></a>
+          <span class="dl-count" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8m0 0L4.8 7.3M8 10.5l3.2-3.2M3 13.5h10"/></svg><span data-dl></span></span>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-repo="clash-for-young">
         <div class="card-head">
           <img src="assets/clash-for-young.png" alt="" width="52" height="52">
           <div>
@@ -198,10 +218,11 @@ footer{padding:56px 0 40px;color:var(--muted);font-size:13px;display:flex;justif
         <div class="card-links">
           <a href="https://github.com/giornomarino/clash-for-young/releases/latest"><span class="zh">下载</span><span class="en">Download</span> →</a>
           <a href="https://github.com/giornomarino/clash-for-young"><span class="zh">源代码</span><span class="en">Source</span></a>
+          <span class="dl-count" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8m0 0L4.8 7.3M8 10.5l3.2-3.2M3 13.5h10"/></svg><span data-dl></span></span>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-repo="clash-for-research">
         <div class="card-head">
           <img src="assets/clash-for-research.png" alt="" width="52" height="52">
           <div>
@@ -215,10 +236,11 @@ footer{padding:56px 0 40px;color:var(--muted);font-size:13px;display:flex;justif
         <div class="card-links">
           <a href="https://github.com/giornomarino/clash-for-research/releases/latest"><span class="zh">下载</span><span class="en">Download</span> →</a>
           <a href="https://github.com/giornomarino/clash-for-research"><span class="zh">项目页</span><span class="en">Project</span></a>
+          <span class="dl-count" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8m0 0L4.8 7.3M8 10.5l3.2-3.2M3 13.5h10"/></svg><span data-dl></span></span>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-repo="netmedic">
         <div class="card-head">
           <img src="assets/netmedic.png" alt="" width="52" height="52">
           <div>
@@ -232,10 +254,11 @@ footer{padding:56px 0 40px;color:var(--muted);font-size:13px;display:flex;justif
         <div class="card-links">
           <a href="https://github.com/giornomarino/netmedic/releases/latest"><span class="zh">下载</span><span class="en">Download</span> →</a>
           <a href="https://github.com/giornomarino/netmedic"><span class="zh">源代码</span><span class="en">Source</span></a>
+          <span class="dl-count" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8m0 0L4.8 7.3M8 10.5l3.2-3.2M3 13.5h10"/></svg><span data-dl></span></span>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-repo="proxy-routing">
         <div class="card-head">
           <img src="assets/proxy-routing.png" alt="" width="52" height="52">
           <div>
@@ -248,10 +271,11 @@ footer{padding:56px 0 40px;color:var(--muted);font-size:13px;display:flex;justif
         <div class="card-links">
           <a href="https://github.com/giornomarino/proxy-routing/releases/latest"><span class="zh">下载</span><span class="en">Download</span> →</a>
           <a href="https://github.com/giornomarino/proxy-routing"><span class="zh">源代码</span><span class="en">Source</span></a>
+          <span class="dl-count" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8m0 0L4.8 7.3M8 10.5l3.2-3.2M3 13.5h10"/></svg><span data-dl></span></span>
         </div>
       </article>
 
-      <article class="card wide">
+      <article class="card wide" data-repo="pixel-pets">
         <div class="card-head">
           <img class="px" src="assets/pixel-pet.png" alt="" width="52" height="52">
           <div>
@@ -264,6 +288,7 @@ footer{padding:56px 0 40px;color:var(--muted);font-size:13px;display:flex;justif
         <div class="card-links">
           <a href="https://github.com/giornomarino/pixel-pets/releases/latest"><span class="zh">下载</span><span class="en">Download</span> →</a>
           <a href="https://github.com/giornomarino/pixel-pets"><span class="zh">源代码</span><span class="en">Source</span></a>
+          <span class="dl-count" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8m0 0L4.8 7.3M8 10.5l3.2-3.2M3 13.5h10"/></svg><span data-dl></span></span>
         </div>
       </article>
 
@@ -336,6 +361,84 @@ footer{padding:56px 0 40px;color:var(--muted);font-size:13px;display:flex;justif
     theme=dark?'light':'dark';root.setAttribute('data-theme',theme);set('theme',theme);
   };
   document.getElementById('y').textContent=new Date().getFullYear();
+
+  (function(){
+    var OWNER='giornomarino';
+    var CACHE_KEY='gh_release_dl_v1';
+    var TTL=10*60*1000;
+    var cards=[].slice.call(document.querySelectorAll('.card[data-repo]'));
+    if(!cards.length)return;
+    var repos=cards.map(function(c){return c.getAttribute('data-repo')});
+
+    function render(map){
+      var total=0, hasAny=false;
+      cards.forEach(function(card){
+        var name=card.getAttribute('data-repo');
+        var n=map&&typeof map[name]==='number'?map[name]:null;
+        if(n===null)return;
+        hasAny=true;
+        total+=n;
+        var badge=card.querySelector('.dl-count');
+        var val=card.querySelector('[data-dl]');
+        if(badge&&val){
+          val.textContent=n.toLocaleString();
+          badge.hidden=false;
+        }
+      });
+      if(hasAny){
+        var box=document.getElementById('dl-total');
+        if(box){
+          box.querySelectorAll('[data-dl-total]').forEach(function(el){el.textContent=total.toLocaleString()});
+          box.hidden=false;
+        }
+      }
+    }
+
+    try{
+      var cached=JSON.parse(get(CACHE_KEY)||'null');
+      if(cached&&cached.repos){
+        render(cached.repos);
+        if(Date.now()-(cached.ts||0)<TTL)return;
+      }
+    }catch(e){}
+
+    fetch('./assets/downloads.json').then(function(r){
+      return r.ok?r.json():null;
+    }).then(function(d){
+      if(d&&d.repos)render(d.repos);
+    }).catch(function(){});
+
+    function fetchRepoDownloads(repo){
+      var sum=0;
+      function loadPage(page){
+        return fetch('https://api.github.com/repos/'+OWNER+'/'+repo+'/releases?per_page=100&page='+page,{
+          headers:{'Accept':'application/vnd.github+json'}
+        }).then(function(r){
+          if(!r.ok)throw new Error('HTTP '+r.status);
+          return r.json();
+        }).then(function(list){
+          if(!Array.isArray(list))throw new Error('Invalid response');
+          list.forEach(function(rel){
+            if(Array.isArray(rel.assets)){
+              rel.assets.forEach(function(a){sum+=(a.download_count||0)});
+            }
+          });
+          if(list.length===100)return loadPage(page+1);
+          return sum;
+        });
+      }
+      return loadPage(1);
+    }
+
+    Promise.all(repos.map(function(repo){
+      return fetchRepoDownloads(repo).then(function(n){return [repo,n]});
+    })).then(function(entries){
+      var live={};
+      entries.forEach(function(pair){live[pair[0]]=pair[1]});
+      render(live);
+      set(CACHE_KEY,JSON.stringify({ts:Date.now(),repos:live}));
+    }).catch(function(){});
+  })();
 })();
 </script>
 <script type="module">
