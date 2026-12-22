@@ -365,16 +365,22 @@ footer{padding:56px 0 40px;color:var(--muted);font-size:13px;display:flex;justif
   (function(){
     var OWNER='giornomarino';
     var CACHE_KEY='gh_release_dl_v1';
-    var TTL=10*60*1000;
+    var TTL=60*1000;
     var cards=[].slice.call(document.querySelectorAll('.card[data-repo]'));
     if(!cards.length)return;
     var repos=cards.map(function(c){return c.getAttribute('data-repo')});
+    var best={};
 
     function render(map){
+      if(!map)return;
+      repos.forEach(function(name){
+        var n=typeof map[name]==='number'?map[name]:null;
+        if(n!==null&&(best[name]===undefined||n>best[name]))best[name]=n;
+      });
       var total=0, hasAny=false;
       cards.forEach(function(card){
         var name=card.getAttribute('data-repo');
-        var n=map&&typeof map[name]==='number'?map[name]:null;
+        var n=typeof best[name]==='number'?best[name]:null;
         if(n===null)return;
         hasAny=true;
         total+=n;
@@ -394,19 +400,22 @@ footer{padding:56px 0 40px;color:var(--muted);font-size:13px;display:flex;justif
       }
     }
 
+    var skipLive=false;
     try{
       var cached=JSON.parse(get(CACHE_KEY)||'null');
       if(cached&&cached.repos){
         render(cached.repos);
-        if(Date.now()-(cached.ts||0)<TTL)return;
+        if(Date.now()-(cached.ts||0)<TTL)skipLive=true;
       }
     }catch(e){}
 
-    fetch('./assets/downloads.json').then(function(r){
+    fetch('./assets/downloads.json',{cache:'no-cache'}).then(function(r){
       return r.ok?r.json():null;
     }).then(function(d){
       if(d&&d.repos)render(d.repos);
     }).catch(function(){});
+
+    if(skipLive)return;
 
     function fetchRepoDownloads(repo){
       var sum=0;
